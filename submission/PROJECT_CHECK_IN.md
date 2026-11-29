@@ -4,23 +4,23 @@ Drew Thomas | ASTR/PHSC 12600 | Professor Buzasi
 
 November 20 check-in | Progress through November 17, 2026
 
-## Change in direction
+## Research and initial tests
 
-My first goal was to find possible exoplanets directly from Kepler brightness measurements. The code recovered a known planet's period, but reliably separating planets from eclipsing stars and instrumental problems proved too difficult within this project. I therefore made the random-forest comparison the main focus instead. This was already part of my proposal, but using NASA's existing measurements made the question more manageable.
+I began by reading about Box Least Squares and Kepler's procedures for checking possible planets. I learned that repeating dips can also come from eclipsing stars or instrument problems. I asked ChatGPT to reproduce a basic Box Least Squares transit search in Python using public Kepler brightness measurements.
 
-## Random-forest design and ChatGPT's role
+To verify its output, I checked whether real data had loaded and compared the results with known signals. The first simulation used an easy, narrow search range, and the initial download of real observations failed. Another official download route eventually worked, but broader tests recovered only three of six intended planet periods, and the binary warning flagged none of the six controls. These checks showed that the original approach was too difficult to make reliable within this project.
 
-The experiment uses NASA's Kepler catalog, containing 8,054 signals labeled as planet candidates or false positives. The model uses four measurements NASA had already calculated: orbital period, transit duration, dip depth, and signal-to-noise ratio. A random forest combines 120 decision trees. Each tree learns rules about these measurements, and their predictions are averaged into a score for how closely a signal resembles the candidate-labeled examples.
+## Revised design and progress
 
-The data were divided into training, validation, and test groups. Signals from the same star stayed together so that learning about a star during training could not make the test easier. I compared the forest with a simple rule that keeps signals above a signal-to-noise threshold. Both methods' cutoffs were chosen on validation data to aim for 90% candidate retention, then applied to separate test stars.
+As these limitations became clear, I asked ChatGPT to suggest experiments that were feasible within its coding and data-handling limitations. I used its suggestions as a starting point, then manually fine-tuned and adjusted the design. The random-forest comparison was already in my proposal, but I made it the main focus because it could use measurements NASA had already calculated.
 
-ChatGPT wrote the Python code to download and clean the catalog, separate the stars, train the model using scikit-learn, calculate the results, and produce graphs. It also wrote automated tests, helped debug errors, and helped explain the methods and draft the report. The trained random forest produced the predictions from NASA's measurements.
+The model combines 120 decision trees using four measurements: orbital period, transit duration, dip depth, and signal-to-noise ratio. Each tree learns rules from labeled examples, and their predictions are averaged. Training, validation, and test groups contain different stars. Both the forest and a simple signal-strength rule use cutoffs selected on validation data, aiming to retain 90% of candidate labels before testing on separate stars.
 
-On 1,619 test signals, the forest matched NASA's historical labels 81.6% of the time, compared with 52.3% for the simple rule. It accepted 506 fewer false-positive-labeled signals but rejected 32 additional candidate-labeled signals. This showed a trade-off between reducing false positives and retaining possible planets. The labels are historical screening decisions, so these results do not establish new planet discoveries.
+ChatGPT wrote the code to load and clean the catalog, train the model, calculate results, and make plots. It also helped debug the code and draft explanations. On 1,619 test signals, the forest matched NASA's historical labels 81.6% of the time, compared with 52.3% for the simple rule. It accepted fewer false positives but missed 32 additional candidate-labeled signals. These results compare historical screening decisions; they do not establish new planet discoveries.
 
 ## Remaining work
 
-The main code, results, and report draft are in place. I still need to check the numerical claims and citations, explain the trade-offs clearly, finish the figures and formatting, and complete the required checklist. I will connect the model's measurements to the course material and provide GitHub instructions for reviewing the code. With the main experiment completed, I am confident I can finish these materials by December 11.
+The main experiment and report draft are complete. I still need to check the numbers and citations, finish the figures and formatting, and complete the checklist and GitHub review instructions. I will make the course connections and model limitations clear. With working code and saved results, I am confident I can finish these materials by December 11.
 
 [Code and recorded results](https://github.com/DrewThomas09/ASTR_FInal_Project)
 
