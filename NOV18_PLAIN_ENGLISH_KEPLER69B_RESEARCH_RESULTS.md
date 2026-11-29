@@ -75,7 +75,3 @@ Each GitHub Actions run stored the original FITS source SHA-256 values, individu
 ## Connection to class material
 
 **Lesson 3 (Time)**: timing repeated events is useful only if the clock is accurate enough. **Lesson 6 (Kepler's laws)**: the orbital period sets the recurrence of a planet's transits. **Lab 1 and Appendix B (measurement uncertainty)**: even an apparently small measurement error can have important consequences. These are genuine course connections, not additional independent experimental findings.
-
-## One short paragraph usable in the final report (adapt into your own voice)
-
-I wanted to see whether the computer program could do more than find a period close to the correct one. I used its Quarter 8 measurement to predict when Kepler-69 b would block starlight during later quarters, without changing the prediction afterward. It found all seven usable dips in Quarter 9 and continued to find some in Quarters 10 and 11, but it missed all six tested windows in both Quarters 12 and 13. The reason became clearer when I compared the result against NASA's more accurate orbital period. The later dips were still there, just several hours away from the times predicted by my original model. That showed me why a 0.066% period error, which initially seemed very small, can make a difference when predicting events many months later. AI made it possible for me to build and test the program, but understanding why the predictions failed required looking more closely at the physics and at the actual measurements.

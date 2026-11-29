@@ -45,10 +45,10 @@ Hatzes emphasizes that sampling gaps, aliases and poor noise treatment can gener
 
 ## How to reproduce
 
-Run `python -m pytest -q tests` for offline invariants. For a local machine or Colab with internet access and suitable Python packages, run `python preprocessing_ablation.py --out results/preprocessing_ablation`. Alternatively, open the [current executable workflow](.github/workflows/kepler-gap-scientific-run.yml) and use its **Run workflow** control on GitHub. You may also run the [Google Colab notebook](Kepler_Preprocessing_Colab.ipynb) directly. It downloads official FITS files, keeps an exact frozen manifest snapshot, and saves generated results/plots under the workflow's artifact. Results should be inspected before inclusion in the final paper.
+Run `python -m pytest -q tests` for offline invariants. For a local machine or Colab with internet access and suitable Python packages, run `python preprocessing_ablation.py --out results/preprocessing_ablation`. Alternatively, open the [current executable workflow](.github/workflows/kepler-gap-scientific-run.yml) and use its **Run workflow** control on GitHub. You may also run the [Google Colab notebook](Kepler_Preprocessing_Colab.ipynb) directly. It downloads official FITS files, keeps an exact frozen manifest snapshot, and saves generated results/plots under the workflow's artifact. Inspect results against the frozen protocol and original source files.
 
-## Relationship to the final paper
+## Relationship to the other experiments
 
-The source review forms **Part I**; this experiment forms one subsection of **Part II**; any negative or ambiguous result belongs in **Part III** with method limitations and explicit comparison against Robnik et al.'s stronger, differently designed benchmark. Preserve the DR25 classification, external binary failure and iterative multi-planet result as separate experiments with their own labels and test populations.
+This is a separate preprocessing comparison. Preserve the DR25 classification, external binary failure, and iterative multi-planet results as separate experiments with their own labels and test populations. Compare any negative or ambiguous result with the method’s limitations and Robnik et al.’s stronger, differently designed benchmark.
 
 This methodology and code were drafted with generative AI assistance. The researcher must independently check astrophysical interpretation, source licenses, experiment behavior, citations and the course AI-use rules.

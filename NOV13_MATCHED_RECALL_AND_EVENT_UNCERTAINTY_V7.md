@@ -26,7 +26,7 @@ Periods fitted **independently** in Q6 and Q7 differed by **36.52 seconds** for 
 - [Original DR25 heldout model predictions](https://github.com/DrewThomas09/ASTR_FInal_Project/actions/runs/42513638366/artifacts/13630680897)
 - [NASA Kepler Q6/Q7 observed event tables](https://github.com/DrewThomas09/ASTR_FInal_Project/actions/runs/42519123518/artifacts/13633010940)
 - [Q6 original folded-flux arrays](https://github.com/DrewThomas09/ASTR_FInal_Project/actions/runs/42515740272/artifacts/13631128224)
-- Reproduction code, frozen source archives, a three-panel Figure 9, and the numerical output JSON are packaged in the updated v7 research ZIP alongside the formatted Word/PDF manuscript.
+- Reproduction code, frozen source archives, a three-panel Figure 9, and the numerical output JSON are packaged in the updated v7 research ZIP.
 
 ## What it does and does not establish
 The forest separates *historical NASA vetter labels* more selectively than logistic or SNR at the same retrospectively imposed candidate recovery in this sample. The separately fitted quarters demonstrate repeatable observed dimming in both a known planet host and a stellar binary. The custom BLS detector still does **not** feed its measurements directly into the random forest, so the analysis does not establish end-to-end discovery accuracy.

@@ -50,7 +50,7 @@ python real_spsd_external_cohort.py \
   --out results/real_spsd_external_cohort
 ```
 
-The [GitHub Actions workflow](.github/workflows/real-spsd-external-cohort.yml) runs the test suite and analysis on public NASA MAST. If the remote archive becomes unavailable, the report must list every failed KIC rather than replacing targets. Scientific interpretation, the source files, and AI contribution must be checked by the student before the ASTR 12600 final submission.
+The [GitHub Actions workflow](.github/workflows/real-spsd-external-cohort.yml) runs the test suite and analysis on public NASA MAST. If the remote archive becomes unavailable, the report must list every failed KIC rather than replacing targets. Scientific interpretation, the source files, and AI contribution must be checked by the student.
 
 ## Primary sources
 

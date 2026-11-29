@@ -28,9 +28,9 @@ This work is **not independent validation**: we chose the binary star because th
 
 These are **observational figures**, not a validated classifier of event physical causes. We cannot say with certainty that all five near-eclipse warnings resulted from an eclipse solely from event-time matching and these three windows. One of seven warning epochs was about 42.9 hours from any predicted primary or secondary eclipse center, and the code may also respond to other stellar activity or measurement noise.
 
-## What this adds to the final paper
+## Physical interpretation
 
-This is a particularly clear example for **Part III: Why AI-assisted code needs physical interpretation**.
+This example shows why a local photometric rule needs a physical interpretation.
 
 - Our automatic rule examines local photometric shape and presumes a persistent sharp brightness fall could be instrumental.
 - Observations of an actual known eclipsing binary provide a *different astrophysical explanation* for some similar shapes.

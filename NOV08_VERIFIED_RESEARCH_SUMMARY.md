@@ -1,6 +1,6 @@
-# ASTR/PHSC 12600 | November 8, 2026 closeout and scientific boundaries
+# November 8, 2026 verified research summary and scientific boundaries
 
-**Status:** Full approximately 5,000-word final research paper, **six figures**, complete original project-elements checklist appended, a **one-page November 20 status report**, source-level CSVs and Python research code, and a single downloadable scientific-results ZIP were created as ChatGPT conversation files on November 8. **Those finished DOCX/PDF conversation files are NOT automatically copied to GitHub and have NOT been submitted to Canvas.** The earlier original long GitHub report remains available and is not identical to the newly packaged polished essay.
+**Record date:** November 8, 2026. This summary preserves the completed experiments and their scientific limits.
 
 ## Verified original-source research completed
 
@@ -14,14 +14,7 @@
 
 ## Intellectual conclusion
 
-AI assisted with running, interpreting and testing sophisticated astrophysical code and with discovering data-provenance pitfalls. It did **not demonstrate a statistically supported increase in the original NASA neural model's precision, recall or exoplanet discovery rate**. The experiments do not establish training exclusion of the earlier 2025 TESS stars from NASA's 2026 model. Historical label agreements are not independent new-planet confirmations. The classroom deliverable should discuss these negative findings candidly.
+AI assisted with running, interpreting and testing sophisticated astrophysical code and with discovering data-provenance pitfalls. It did **not demonstrate a statistically supported increase in the original NASA neural model's precision, recall or exoplanet discovery rate**. The experiments do not establish training exclusion of the earlier 2025 TESS stars from NASA's 2026 model. Historical label agreements are not independent new-planet confirmations.
 
-## Student course closeout
-
-- **Proposal:** original deadline November 6, 2026. A backup proposal is packaged but Canvas submission is not verified.
-- **Status update:** November 20, 2026 at 11:59pm CST. An independently formatted, one-page completed update is packaged.
-- **Final:** December 11, 2026 at 11:59pm CST. The polished DOCX/PDF contains the complete original checklist, course connections to Lessons 2, 3, 4, 5–6 and 7, six original scientific figures, bibliography and GPT-6 AI-use disclosure. The user must review and submit to Canvas.
-
-**Primary code and original research:** the repository's earlier verified ExoMiner, TESS, Kepler, score calibration and centroids source files and Actions remain available. The final paper and additional local sensitivity/identity analysis code are in the downloadable ChatGPT file package rather than Github until uploaded by the user.
 
 **Official sources:** [NASA ExoMiner](https://github.com/nasa/ExoMiner) · [original 2025 public model/label data](https://zenodo.org/records/15466293) · [2025 published research DOI](https://doi.org/10.3847/1538-3881/ae03a4).

@@ -28,7 +28,7 @@ The previously archived original data already recorded one empirical phase-compa
 
 ## Reproducibility
 
-The [short numeric verifier](v12_q6_q7_posthoc_phase_audit.py) checks the original frozen ZIP digest, each per-star phase fraction and positive event share, the original eight pass decisions, the full eleven-star Holm adjustment, and the Kepler-30 failure. The formatted **Version 12** Word/PDF manuscript has the revised Figure 4 and a shorter main argument (14 main figures versus the prior 19). The self-contained Version 12 research ZIP includes the **unchanged original source archive**, the full plot-producing Python script, per-star CSV, and JSON results. A clean extraction reproduced identical result JSON and PNG figure files.
+The [short numeric verifier](v12_q6_q7_posthoc_phase_audit.py) checks the original frozen ZIP digest, each per-star phase fraction and positive event share, the original eight pass decisions, the full eleven-star Holm adjustment, and the Kepler-30 failure. The self-contained Version 12 research ZIP includes the **unchanged original source archive**, the full plot-producing Python script, per-star CSV, and JSON results. A clean extraction reproduced identical result JSON and PNG figure files.
 
 ## Class and scientific links
 

@@ -1,10 +1,10 @@
 # November 18 research extension: period recovery versus transit forecasting
 
-**Status:** New deterministic calculation and external literature check. **Not** a new analysis of held-out flux or a modification of the Version 16 paper/November 20 status report.
+**Status:** New deterministic calculation and external literature check. This does not add a new analysis of held-out flux.
 
 ## New quantitative research check
 
-The original Kepler-69 b Q8 Box Least Squares search fitted a period of **13.7133429855 days** (see [Version 16 research process](NOV15_RESEARCH_PROCESS_NARRATIVE_V16.md)). NASA's Q1-Q17 DR25 catalog reference is **13.7223682 days**; NASA lists a transit duration of **5.1231 +/- 0.0357 hours** and a transit depth of **571.1 +/- 6.5 ppm** ([NASA Kepler-69](https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-69)).
+The original Kepler-69 b Q8 Box Least Squares search fitted a period of **13.7133429855 days** (see [original Kepler light-curve results](REAL_KEPLER_LIGHTCURVE_RESULTS_2026_11_06.md)). NASA's Q1-Q17 DR25 catalog reference is **13.7223682 days**; NASA lists a transit duration of **5.1231 +/- 0.0357 hours** and a transit depth of **571.1 +/- 6.5 ppm** ([NASA Kepler-69](https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-69)).
 
 The fitted-minus-reference period error of **0.065770%** corresponds to **12.99631 minutes per orbit**. If both periods are held fixed and their epochs coincide initially, the model predictions separate by
 

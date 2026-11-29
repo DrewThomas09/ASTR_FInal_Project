@@ -1,5 +1,5 @@
 # Physics explained: why Kepler-47 exposes a false instrumental-step warning
-**ASTR/PHSC 12600 | Teaching note and final-report cross-reference**
+**ASTR/PHSC 12600 | Physical explanation of the Kepler-47 experiment**
 
 This note explains the observation in [the verified Kepler-47 warning study](VERIFIED_KEPLER47_ECLIPSE_CHECK_2026_11_08.md). The stellar binary period and primary/secondary eclipse ephemerides are from **Orosz et al. (2019)**, DOI [10.3847/1538-3881/ab0ca0](https://doi.org/10.3847/1538-3881/ab0ca0). Our warning times come from original NASA Kepler Quarter 6 measurements.
 
@@ -55,4 +55,4 @@ A program can be internally correct, reproducible, and pass every engineering re
 
 The time alignment is **exploratory**, because we noticed Kepler-47 after seeing its warning-rich result. It does **not** confirm the physical cause of every warning or establish that the detector is worse or better at the mission level. A future trustworthy correction rule would have to protect real periodic eclipse/transit events while still detecting known instrumental events, and validate both tasks using untouched stellar sources.
 
-**AI disclosure:** GPT-6 drafted this explanation and the linked code. The student should verify the equations, published orbital references, event timestamps, and physical interpretation before using this material in a graded submission.
+**AI disclosure:** GPT-6 drafted this explanation and the linked code. The student should verify the equations, published orbital references, event timestamps, and physical interpretation.

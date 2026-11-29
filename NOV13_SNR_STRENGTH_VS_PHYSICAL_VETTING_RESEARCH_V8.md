@@ -29,7 +29,7 @@ On the same frozen 1,619-signal holdout, the random forest's Brier error against
 
 Brier error here is the mean squared deviation between a saved model score and an earlier screening label. These scores are not probabilities of physically confirmed exoplanets. This audit uses previously inspected test records, so the source-backed intervals are conditional descriptive checks, not a new independent observational validation.
 
-The source figures in the Word/PDF paper show 1,608 original NASA catalog SNR/depth records and a second score-to-label comparison in Appendix B. The script kepler_v8_snr_vetting_audit.py reproduces the reported counts and uncertainty from the unchanged original prediction table.
+The source figures show 1,608 original NASA catalog SNR/depth records and a separate score-to-label comparison. The script kepler_v8_snr_vetting_audit.py reproduces the reported counts and uncertainty from the unchanged original prediction table.
 
 ## Connections to astronomy and class
 Lesson 2: measured relative flux and bright blended eclipses. Lesson 3: repeated timing and transit-event detectability. Lessons 5-6: orbital period, binaries and half-period aliases under Kepler's laws. Lab 1 and Appendix B: precision, accuracy and uncertainty. The four-feature forest screens NASA's already extracted transit summaries rather than analyzing the raw light curves from the separate BLS detector; the combined project therefore does not establish end-to-end exoplanet discovery accuracy.

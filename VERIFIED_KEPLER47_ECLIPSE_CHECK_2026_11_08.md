@@ -51,7 +51,7 @@ To see whether the observed clustering near predicted eclipses is a fragile coin
 
 Importantly, the phase shift preserves the dependence of the warnings within one star and avoids treating the seven epochs or the five cross-product repeats as independent physical sources. It is still **not** a mission-wide false-positive estimate, a population inference, or evidence that our algorithm can reliably classify eclipsing binaries.
 
-## Conclusions, follow-up and implications for the final report
+## Conclusions and follow-up
 
 **Supported:** five of seven warning times lie within 2.4 hours of published Kepler-47 binary eclipse centers. Most warnings in this star also occur in *both* raw SAP and corrected PDCSAP, consistent with — but not proving — a real repeating astrophysical signal that PDC should not necessarily remove. The fixed detector had **zero** archived SPSD bit-1024 labels to match anywhere in this separate cohort.
 
@@ -59,4 +59,4 @@ Importantly, the phase shift preserves the dependence of the warnings within one
 
 **Necessary future independent test:** freeze a new sample of both publicly classified eclipsing binaries and source-labeled authentic instrument discontinuities before running a *new* periodic-event / local-defect separation rule. Evaluate sensitivity to documented defects and false deletion of genuine stellar eclipses on **new** stars. Do not keep changing thresholds on Kepler-47 or combine its post-hoc evidence with prospective holdout performance.
 
-**Academic disclosure:** GPT-6 assisted with code, audit, statistics, writing and source comparison. The student should inspect original observational files and ephemerides, validate the interpretations, and disclose generative-AI contributions under the ASTR 12600 rubric.
+**Academic disclosure:** GPT-6 assisted with code, audit, statistics, writing and source comparison. The student should inspect original observational files and ephemerides, validate the interpretations, and disclose generative-AI contributions in any reuse of the results.

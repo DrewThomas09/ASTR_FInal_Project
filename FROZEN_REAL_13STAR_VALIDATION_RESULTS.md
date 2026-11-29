@@ -82,7 +82,7 @@ Kepler-21 b's unmatched 13.114-day signal is **not** attributable to another pla
 - **Eclipsing binaries:** test physically motivated half-period / double-period alternatives and explicitly compare alternating eclipse depths, but never flag solely because 2P produces another eclipse (because true planets also recur each orbit). More complex binaries may require pixel centroid, astrophysical model fits and spectroscopy.
 - **Statistical validity:** no threshold adjustment on this cohort can count as new independent evidence. Reuse it **only for development and error analysis**, then reserve a separate dataset for a fresh final comparison.
 
-## Summary for final report
+## Scientific summary
 
 **Key conclusion:** We initially reproduced the known Kepler-69b transit, found a simple candidate-classification advantage over signal-to-noise on historical DR25 labels, and then demonstrated that generic model disagreement added virtually no independent benefit. Physical secondary-eclipse screening looked excellent on one simple binary but **failed on an independently chosen external cohort**. A main challenge is period aliasing, combined with the information loss of single-strongest-period searches.
 

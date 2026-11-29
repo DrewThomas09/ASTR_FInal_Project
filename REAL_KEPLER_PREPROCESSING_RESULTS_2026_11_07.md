@@ -81,4 +81,4 @@ The approximate descriptive Wilson 95% intervals show uncertainty: for 0/4 recov
 
 ## Research integrity
 
-These code files, unit tests, literature interpretations and this methods/results narrative were produced with generative AI assistance. The student's responsibility is to independently check the source files, quantitative results, astrophysical assumptions, course policy and final write-up. This experiment demonstrates **no new exoplanet discovery and no externally established improvement over the published survey pipeline**.
+These code files, unit tests, literature interpretations and this methods/results narrative were produced with generative AI assistance. The student's responsibility is to independently check the source files, quantitative results, astrophysical assumptions, and scientific interpretation. This experiment demonstrates **no new exoplanet discovery and no externally established improvement over the published survey pipeline**.

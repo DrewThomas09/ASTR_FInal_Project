@@ -1,4 +1,4 @@
-# Additional Reference Books, TESS Thesis Preview, and Scientific Writing Method
+# Additional Exoplanet Reference Books and TESS Thesis Preview
 **ASTR 12600 / exoplanet-detection project | Source review, 7 November 2026**
 
 ## Source inventory and access limitations
@@ -39,7 +39,7 @@ The book stresses that signal interpretation is conditional on observing schedul
 
 **RV challenge (Ch. 11, PDF p. 289):** The book describes a challenge in which multiple research teams analyzed simulated planetary RV datasets; methods with Bayesian correlated-noise approaches appeared comparatively successful in that case. This is a **review of another experiment**, not an evaluation of our transit code.
 
-### Strengths and limitations of using this book in our paper
+### Strengths and limitations of the source
 
 - Strength: Provides a physical reason why uncertainty weighting, survey window functions, period aliases, red-noise treatment, and independent robustness checks belong in the *Methods* and *Discussion*.
 - Limitation: It primarily studies **radial velocities**, with different data, error sources and signal morphologies. We may transfer the statistical principles, but we should not compare its RV false-alarm rates or amplitude errors numerically against our Kepler-photometry BLS recovery.
@@ -85,11 +85,11 @@ Huber shows that transit depth and duration do not independently identify a plan
 
 ### Díaz physical model chapter, PDF pp. 206–230
 
-Díaz distinguishes a *mathematical model of the physics* from a simple periodicity search, derives relevant orbital/flux relations and discusses probabilistic inference and priors. The crucial scientific-writing point is to **state the assumptions before drawing inferences from the fitted parameters**: circular orbit, limb-darkening prescription, contamination, independent errors, model mismatch.
+Díaz distinguishes a *mathematical model of the physics* from a simple periodicity search, derives relevant orbital/flux relations and discusses probabilistic inference and priors. The crucial inference requirement is to **state the assumptions before drawing inferences from the fitted parameters**: circular orbit, limb-darkening prescription, contamination, independent errors, model mismatch.
 
 **Project inference:** Report two separate results: (i) performance of a detection algorithm at finding periods, and (ii) accuracy/credibility of physical parameter estimates, if we actually perform physical fits. Do not conflate them.
 
-## III. Gilbert (2022): a model of mature astrophysics research writing — limited to preview
+## III. Gilbert (2022): astrophysics research methods — limited to preview
 
 **IMPORTANT ACCESS NOTE:** The student-uploaded \`out.pdf\` is only **24 pages**, ending near the opening of Chapter 2. It is NOT the full dissertation. Claims about full methods/results in Chapters 2–6 below are supported by its **table of contents, figure lists, abstracts and Chapter 1 introduction**; the later technical chapter texts have **not** been inspected.
 
@@ -102,7 +102,7 @@ Díaz distinguishes a *mathematical model of the physics* from a simple periodic
 
 **Preview-only claims that must stay labeled as such:** The abstract and figure captions describe modeled flare removal for Proxima Centauri, injection recovery of small signals, and a comparison with sigma-clipping; these could motivate our tests but **their detailed data cleaning, thresholds, sampling and uncertainty derivations cannot be reconstructed from this 24-page excerpt**. To make an exact code-level comparison with Gilbert, obtain the complete thesis or the linked peer-reviewed chapter papers (Gilbert et al. 2020, 2021a, 2021b).
 
-**The writing pattern worth emulating:**
+**Experimental reasoning illustrated by the preview:**
 - Establish why the measurement is difficult.
 - Identify a real, physically motivated source of interference (e.g., flares or stellar rotation).
 - Choose test cases where the interference differs.
@@ -129,7 +129,7 @@ The new sources provide a **missing physical/measurement layer**:
 | Transit duration could identify artifacts | Huber: density, eccentricity, impact parameter and limb darkening complicate duration | Do not build a hard duration veto using unknown stellar parameters |
 | Candidate type still ambiguous | Barros & Faria: test RV as complementary evidence; Hatzes: spectral activity diagnostics | Flag that catalog-level photometry alone does not “confirm a planet” |
 | Good performance on ideal data may fail | Gilbert preview: case studies across diverse stellar activity; Hatzes: filter comparison | Include an unseen high-activity, low-activity, gap-heavy sample |
-| Student paper needs strong academic structure | Gilbert and Springer tutorials: physics → reproducible data/method → figures/uncertainty → limits | Use an explicit research-paper outline and figure checklist below |
+
 
 ### New conceptual conclusions (our synthesis, not verbatim source claims)
 
@@ -172,43 +172,8 @@ This is an implementable *Robnik-inspired* rather than *Robnik-replication* ques
 4. **Failure-mode grid:** alias P/2/P/2x, near-gap defects, missed low-SNR and variable individual transits.
 5. **Subgroup summary:** performance as period/transit count and stellar-noise intensity vary, with denominators.
 
-## VI. How to write the final paper like the sources — without imitating their prose
 
-The source authors do not just announce an algorithm; they construct an argument from a physical cause to an observable signature, show the statistical assumptions, then limit the conclusion to actual evidence.
-
-Use a compact journal-style manuscript structure with ordinary, direct scientific prose:
-
-**Abstract (150–220 words).** State the photometric detection problem and known failure mode, methods/baselines and data source, held-out evaluation method, most important numerical result with uncertainty (only after tested), and conclusion. Avoid claims of new planets or improvements until demonstrated.
-
-**1. Introduction.** (a) Why transits reveal planets; (b) why realistic stellar/instrument noise makes weak signals hard; (c) BLS as established baseline (Kovács); (d) role of downstream vetting and selection effects (McCauliff, Thompson); (e) modern individual-transit and defect modeling (Robnik); (f) our narrow testable question and scope.
-
-**2. Data and Methods.**
-  - 2.1 Data sources, observational baseline, stellar sample, mission/cadence, inclusion/exclusion, missing points.
-  - 2.2 Astrophysical model and key equations. Define δ ≈ (Rp/Rstar)^2 **under small-planet/uniform-star approximation**, BLS search settings and transit parameters; discuss limits of a square model.
-  - 2.3 Proposed preprocessing. Show explicit algorithm, all masks/hyperparameters, and why it might affect signals.
-  - 2.4 Control generation and injections; explain that flux-level injection is not a DR25 pixel-level replication.
-  - 2.5 Model comparisons and statistical evaluation: independent calibration/test, period tolerance, aliases, detection threshold, null FAP, denominators and intervals.
-  - 2.6 Reproducibility: environment, random seeds, repository commit, input-data checksums and run commands.
-
-**3. Results.** Show exact findings *without explaining them away*; distinguish recovered injections from naturally cataloged signals; write numbers with sample sizes and uncertainty; discuss Figs. 1–5 in the order the research question demands.
-
-**4. Discussion.** Interpret why preprocessor succeeded or failed, conditions of success, where original assumptions break, risks of missing real planets, relation to **matched** published benchmarks and non-comparable published benchmark statistics. Clearly separate prior exploratory/frozen test from new held-out results.
-
-**5. Conclusion and Next Steps.** One bounded conclusion, what might generalize and what evidence is needed; consider star-specific Gaussian processes, TTV robustness, centroid data and independent follow-up as separate next steps.
-
-**AI-use reflection** (course-specific): Describe how generative AI assisted literature review/code, what it got wrong, and how independent verification revealed failures and changed the project. Source text/figures in this note are paraphrased; never present GPT-assisted claims or tests as independently validated unless they were.
-
-### Writing standards exemplified in the sources
-
-- Define every physical quantity, unit, and model assumption **before** using an equation.
-- Indicate observational provenance: mission, quarter/sector, cadence, time baseline, pipeline/flux product.
-- For plots: show data, model, axis units and uncertainty; a caption should say what was done and what a viewer should infer.
-- Distinguish **detection statistic**, **statistical significance**, **classification score**, **physical parameter posterior**, **catalog reliability**, and **planet confirmation**.
-- Do not report only the best-case examples; use counterexamples and negative results as evidence about scope.
-- Numerical comparisons to papers require the same evaluation task, dataset regime and false-alarm definition, or a plainly stated difference.
-- References: primary papers for novel techniques, specialized references for instrument/stellar physics, and books for methodological explanations. Cite the original research where available.
-
-## VII. Sources to access if a true benchmark replication becomes necessary
+## VI. Sources to access if a true benchmark replication becomes necessary
 
 - Complete Gilbert dissertation or **Gilbert et al. (2021a)**, source of the Proxima Centauri flare-removal injection study; **Gilbert et al. (2021b)** for AU Mic stellar activity and transit modeling; full technical methods currently absent from uploaded preview.
 - Robnik et al. (2026) code and matched FAP injection protocol (already cited in original four-paper review).

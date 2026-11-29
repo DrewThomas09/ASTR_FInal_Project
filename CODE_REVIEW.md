@@ -1,96 +1,54 @@
-# Reviewing the Exoplanet Research Code
+# Reviewing the Random-Forest Code
 
-Drew Thomas | ASTR/PHSC 12600 | Professor Buzasi
+## 1. Inspect the main experiment
 
-The public repository contains the Python programs, fixed experiment plans, result tables, and supporting research notes used in the paper. The main results can be checked in a web browser. Running the programs is optional.
+Start with [ml_screening.py](ml_screening.py) and [the recorded DR25 results](REAL_NASA_DR25_RESULTS_2026_11_06.md).
 
-Repository: https://github.com/DrewThomas09/ASTR_FInal_Project
+1. **load_data** reads NASA's q1_q17_dr25_koi table, selects candidate and false-positive labels, removes duplicate signal identifiers, and marks invalid feature values as missing.
+2. **split_by_star** separates stars into training, validation, and test groups. Its assertions check for shared stars between groups and require both labels in each group.
+3. **experiment** uses four catalog measurements: period, duration, depth, and fitted signal-to-noise ratio. It applies log1p, learns missing-value medians from training data, and trains a random forest with 120 trees, maximum depth 9, and minimum 3 samples per leaf.
+4. **cutoff** selects each method's threshold using validation candidate labels. A 90% validation retention target does not guarantee 90% retention on test stars.
+5. **metrics** records confusion counts, accuracy, recall, precision, and false-positive acceptance. The program saves the comparison table, metrics, and plots.
 
-The research code reviewed for this guide is commit `427f378f57710de389052ce14b1ce9f031d9c606`, dated November 25, 2026. A fixed copy is available at https://github.com/DrewThomas09/ASTR_FInal_Project/tree/427f378f57710de389052ce14b1ce9f031d9c606.
+The test group has 851 candidate-labeled and 768 false-positive-labeled signals. The signal-strength rule gives TP=774, FN=77, FP=695, TN=73. The forest gives TP=742, FN=109, FP=189, TN=579. Accuracy is (TP + TN) / 1619, giving 52.32% and 81.59%, respectively. The forest accepts 506 fewer false-positive-labeled records but misses 32 additional candidate-labeled records.
 
-## Review the results first
+These are historical NASA screening labels. The experiment does not identify confirmed planets or measure an independent benefit from using AI. ChatGPT assisted with coding, debugging, and analysis; the scientific methods are implemented with established Python libraries.
 
-**Kepler transit timing.** Start with [the Kepler-69 b timing report](https://github.com/DrewThomas09/ASTR_FInal_Project/blob/main/NOV25_MULTIQ_EPHEMERIS_VERIFIED_RESULTS.md), then open [the comparison table](https://github.com/DrewThomas09/ASTR_FInal_Project/blob/main/nov25_multiq_verified_quarter_comparison.csv). For the paper's primary comparison, select `window_mode = common_q8_duration` and `split = new_later_quarter`. These rows compare two fits on Quarters 14–17 using the same transit-window duration. The original fit produced 5 positive windows out of 19 and passed the phase test in 0 of 4 quarters. The fit using three quarters produced 19 positive windows out of 19 and passed in all four quarters. A positive window alone is not sufficient to pass the test.
+## 2. Check the software locally
 
-**Replication across other stars.** Read [the 13-system report](https://github.com/DrewThomas09/ASTR_FInal_Project/blob/main/NOV25_MULTIQ_COHORT_VERIFIED_RESULTS.md). Its [26 fit records](https://github.com/DrewThomas09/ASTR_FInal_Project/blob/main/nov25_multiq_cohort_verified_fits.csv), [104 evaluation records](https://github.com/DrewThomas09/ASTR_FInal_Project/blob/main/nov25_multiq_cohort_verified_rows.csv), and [summary](https://github.com/DrewThomas09/ASTR_FInal_Project/blob/main/nov25_multiq_cohort_verified_summary.json) retain successful, failed, and unavailable cases. For planet hosts, `named_period_and_pass` requires a period within 2% of the intended planet's reference and passing timing evidence. The paired comparison is 4/24 versus 12/24 quarters. Binary controls use `pass_rule`, giving 6/15 versus 14/15 paired quarters across four systems. The quarters are repeated observations of the same stars, not independent planets.
-
-**Machine learning.** [The DR25 results](https://github.com/DrewThomas09/ASTR_FInal_Project/blob/main/REAL_NASA_DR25_RESULTS_2026_11_06.md) give the complete confusion counts. On 1,619 held-out signals, the random forest matched historical NASA labels in 81.59% of cases, compared with 52.32% for the signal-strength rule. Candidate recall was 87.19% versus 90.95%. The forest rejected more historical false positives and also rejected 32 additional candidate-labeled signals. The 90% recall target was selected on validation stars, so it was not guaranteed on held-out stars. The labels are historical screening decisions.
-
-**Pointing correction.** [The real TESS result](https://github.com/DrewThomas09/ASTR_FInal_Project/blob/main/VERIFIED_NOV12_TESS_56STAR_RAW_VS_POINTING_CORRECTED_CENTROID_ROBUSTNESS.md) is separate from [the controlled simulation](https://github.com/DrewThomas09/ASTR_FInal_Project/blob/main/NOV25_CONTROLLED_POINTING_SIMULATION_RESULTS.md). The simulation's [complete table](https://github.com/DrewThomas09/ASTR_FInal_Project/blob/main/nov25_pointing_results.csv) contains twelve noise conditions applied to the same 2,000 simulated events. It is not a table of 24,000 independent astronomical observations.
-
-## Follow the main code
-
-For the timing study, read these functions in order.
-
-1. [real_kepler_lightcurve.py](https://github.com/DrewThomas09/ASTR_FInal_Project/blob/main/real_kepler_lightcurve.py), `fetch_kepler_quarter`: retrieves NASA observations, removes unusable measurements, and divides the flux by a 301-measurement running median. It records each source filename and SHA-256 checksum.
-2. [blind_transit_benchmark.py](https://github.com/DrewThomas09/ASTR_FInal_Project/blob/main/blind_transit_benchmark.py), `bls_peak`: calls Astropy's Box Least Squares search and returns a fitted period, starting time, and transit duration. This is an established method.
-3. [nov25_multiq_ephemeris.py](https://github.com/DrewThomas09/ASTR_FInal_Project/blob/main/nov25_multiq_ephemeris.py), `main`: fits Q8 alone and Q8–Q10 together before evaluating later data. The primary comparison uses the Q8 transit duration for both models.
-4. [nov25_multiq_cohort.py](https://github.com/DrewThomas09/ASTR_FInal_Project/blob/main/nov25_multiq_cohort.py), `run_target` and `summarize`: repeats the comparison across the fixed 13-system sample. The summary counts only quarters with results from both models.
-
-Both timing scripts use `phase_shift_null` in [q6_to_q7_blind_ephemeris_validation.py](https://github.com/DrewThomas09/ASTR_FInal_Project/blob/main/q6_to_q7_blind_ephemeris_validation.py). It compares predicted dips with 1,000 alternative phases within the same star. Its fraction is not a calibrated mission-wide false-alarm probability. `period_status` in [real_external_cohort.py](https://github.com/DrewThomas09/ASTR_FInal_Project/blob/main/real_external_cohort.py) checks the reference-period relation separately.
-
-For the classifier, read [ml_screening.py](https://github.com/DrewThomas09/ASTR_FInal_Project/blob/main/ml_screening.py). `split_by_star` keeps the same star out of different partitions, `cutoff` chooses thresholds from validation data, and `metrics` reports the confusion counts. [dr25_paired_statistical_validation.py](https://github.com/DrewThomas09/ASTR_FInal_Project/blob/main/dr25_paired_statistical_validation.py) adds logistic regression and repeated splits. The classifier uses NASA catalog measurements, not measurements produced by the project's transit-search program.
-
-## Run the programs locally
-
-Python 3.11 matches the research workflows. Download the repository using GitHub's **Code → Download ZIP** button and extract it, or run the following commands in a terminal. Run later commands from the repository directory.
+Python 3.11 matches the original workflows. Run commands from the source directory.
 
 ```text
-git clone https://github.com/DrewThomas09/ASTR_FInal_Project.git
-cd ASTR_FInal_Project
 python -m venv .venv
 ```
 
-Activate the environment with `source .venv/bin/activate` on macOS or Linux, or `.venv\Scripts\activate.bat` in Windows Command Prompt. Then install the listed packages.
+Activate with `source .venv/bin/activate` on macOS or Linux, or `.venv\Scripts\activate.bat` in Windows Command Prompt. Then install dependencies and run the short offline checks:
 
 ```text
 python -m pip install -r requirements.txt
-```
-
-These requirements use version ranges rather than an exact environment lock. Small numerical differences can occur with different package versions. Keep a separate copy of the committed result tables when comparing a new run.
-
-**Offline software checks**
-
-```text
 python -m pytest -q tests/test_project.py tests/test_kepler_fits_io.py
 ```
 
-These tests check star separation, threshold selection, simulated data, and reading FITS files without downloading NASA data. They check program behavior, not astronomical accuracy. The full suite is available with `python -m pytest -q tests`.
-
-**Controlled pointing simulation**
+The tests use simulated data and temporary FITS files. They test program behavior rather than astronomical accuracy.
 
 ```text
-python nov25_controlled_pointing_simulation.py
+python ml_screening.py --download --output results/review_ml
 ```
 
-This needs no NASA download. It writes `nov25_pointing_results.csv`, `nov25_pointing_simulation.png`, and `nov25_pointing_simulation.svg` in the repository directory. It replaces the local copy of that result CSV.
+This downloads data/kepler_dr25.csv if it is absent. The output folder contains comparison.csv, metrics.json, confusion_matrix.png, and screening_comparison.png. Alternatively, supply an existing catalog with --csv PATH. NASA access is required for downloading the catalog. The dependency ranges are not an exact environment lock, so reruns may differ if the input or package versions change.
 
-**Original NASA observations**
+## 3. Inspect related analyses
 
-```text
-python real_kepler_lightcurve.py
-python nov25_multiq_ephemeris.py
-python nov25_multiq_cohort.py
-```
+**Classifier robustness.** [dr25_paired_statistical_validation.py](dr25_paired_statistical_validation.py) adds logistic regression and repeated splits. Its [fixed protocol](DR25_STATISTICAL_VALIDATION_FROZEN_2026_11_08.json) checks the original input checksum. Read the [recorded comparison](VERIFIED_DR25_PAIRED_SIGNIFICANCE_2026_11_08.md) before rerunning. [dr25_period_aware_recall_experiment.py](dr25_period_aware_recall_experiment.py) studies a different threshold policy with a separate split; its counts must not be pooled with the main experiment.
 
-These are separate runs. The first recovers Kepler-69 b and tests simulated transits added to real stellar measurements. The second reproduces the one-star timing refinement. The third reproduces the 13-system comparison. Their outputs are in `results/real_kepler/`, `results/nov25_multiq_ephemeris/`, and `results/nov25_multiq_cohort/` respectively. The last two include fit records, individual event windows, alternative-phase comparisons, summaries, and source information.
+**Initial transit search.** [real_kepler_lightcurve.py](real_kepler_lightcurve.py) loads and normalizes Kepler observations. [real_external_cohort.py](real_external_cohort.py) tests recovery across other systems. [iterative_bls.py](iterative_bls.py) searches after masking the strongest fitted signal. The initial artificial example's narrow search range is an easier check than the broader real-data cohort.
 
-NASA access is required unless the original FITS files are already under `data/kepler_fits/` with their original filenames. Downloads and timing comparisons take longer than the offline checks. The cohort run uses four worker processes. An unavailable file remains an unavailable case rather than a zero detection.
+**Transit timing.** [nov25_multiq_ephemeris.py](nov25_multiq_ephemeris.py) compares a Quarter 8 fit with a Quarters 8–10 fit. Select window_mode = common_q8_duration and split = new_later_quarter in [the recorded table](nov25_multiq_verified_quarter_comparison.csv). The later-quarter results are 5/19 versus 19/19 positive windows and 0/4 versus 4/4 passing quarters. A positive window alone does not meet the full pass rule.
 
-**Catalog screening**
+**Timing across systems.** [nov25_multiq_cohort.py](nov25_multiq_cohort.py) applies the comparison to a fixed 13-system sample. [The complete rows](nov25_multiq_cohort_verified_rows.csv) and [summary](nov25_multiq_cohort_verified_summary.json) preserve unsuccessful and unavailable cases. The paired planet result is 4/24 versus 12/24 quarters passing both the intended-period and timing criteria. These quarters are repeated observations of six stars.
 
-```text
-python ml_screening.py --download --output results/ml
-```
+**Pointing simulation.** [nov25_controlled_pointing_simulation.py](nov25_controlled_pointing_simulation.py) reuses the same 2,000 simulated events across twelve noise conditions. [The result table](nov25_pointing_results.csv) is separate from the real TESS observations. Running the simulation replaces its local output CSV, so preserve the archived copy before a new run.
 
-This downloads the catalog to `data/kepler_dr25.csv` if that file is absent. It writes `comparison.csv`, `metrics.json`, and figures under `results/ml/`. The broader three-model comparison is:
+## 4. Interpret results within their limits
 
-```text
-python dr25_paired_statistical_validation.py --csv data/kepler_dr25.csv
-```
-
-Its results go to `results/dr25_inference/`. This second command requires the original catalog checksum recorded in the fixed protocol and stops if the input differs. Do not change that check to make a different download count as the archived experiment.
-
-## Supporting records
-
-The repository's Actions tab contains the original workflow logs and available downloadable result bundles. The committed tables above provide a simpler route for checking the paper's numbers. The early `Kepler_AI_Project_Colab.ipynb` notebook contains introductory simulations and catalog screening, but does not reproduce the later timing studies. The paper's timing results should be reviewed through the two November 25 scripts and their fixed protocols.
+Compare a new run with the archived evidence without silently replacing the original input, fixed protocols, or recorded results. A recurring brightness dip can arise from a planet or a binary star. A lower motion statistic does not by itself prove better source identification. The code and archived evidence support these specific comparisons, not a claim of new discoveries or superiority over NASA's full pipeline.

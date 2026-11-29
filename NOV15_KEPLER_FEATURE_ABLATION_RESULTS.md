@@ -1,16 +1,8 @@
-# A focused final paper and tested Kepler model-feature experiment
+# Kepler model-feature ablation: original-data results
 
 **ASTR/PHSC 12600 | 15 November 2026 | Drew Thomas**
 
-The main paper was revised from the lengthy Version 12 document into **2,540 words of main prose**, excluding references, figure captions and the professor's required checklist. The course rubric specifies **at least 2,500 words**; it does not impose a maximum. The formatted **Version 13** document is eight Letter-size pages, with four primary source-backed figures, ten research/data references and the completed checklist. The full technical archive and all original failures remain intact.
-
-## Research focus
-
-The project strictly follows the November 5 submitted proposal. It asks whether generative AI can help implement established Kepler transit measurements and whether a modest machine-learning model screens historical NASA Kepler labels more selectively than signal strength alone.
-
-The revised paper emphasizes: (1) reproduce the **13.713343-day** period of known Kepler-69 b versus NASA's **13.722368-day** value (relative difference **0.0658%**); (2) show why a larger known-target experiment and a time-separated Q6-to-Q7 test yield both successes and binary false-positive controls; (3) compare the original four-feature forest with simple SNR and logistic baselines on **1,619 host-held-out signals**; (4) document the failed period-aware cutoff experiment and the smaller negative TESS pointing experiment; (5) explain the physics through flux, time, Kepler's laws, and laboratory measurement uncertainty.
-
-The generative AI contribution is explained **within the research methods** (source-file reading, preprocessing, BLS search, model comparison and debugging). It is not presented as an administrative disclosure.
+This experiment measures how omitting individual catalog features changes a random forest’s agreement with historical NASA labels. It uses the same source data and host-separated partitions across all eight feature combinations.
 
 ## New feature-ablation experiment (original NASA data)
 
@@ -38,6 +30,6 @@ The biggest performance loss came from omitting **orbital period**. The same for
 - [Completed workflow and archived source, all eight fitted predictions, table, and figure](https://github.com/DrewThomas09/ASTR_FInal_Project/actions/runs/43776316541/artifacts/14186278144)
 - [Original four-feature model output for independent numerical comparison](https://github.com/DrewThomas09/ASTR_FInal_Project/actions/runs/42513638366/artifacts/13630680897)
 
-The feature-ablation workflow reproduced the **original full forest's 1,619 predictions and NASA labels exactly**, with a maximum saved score difference of approximately 3.3 × 10⁻¹⁶ from the original workflow. The main paper includes these exploratory results alongside the original Kepler and TESS findings; the longer source research reports remain available for full audit.
+The feature-ablation workflow reproduced the **original full forest's 1,619 predictions and NASA labels exactly**, with a maximum saved score difference of approximately 3.3 × 10⁻¹⁶ from the original workflow. The original Kepler and TESS findings remain separately documented for comparison.
 
 **Scientific literature used to design the work:** Kovács, Zucker and Mazeh (2002), BLS; McCauliff et al. (2015), Kepler random forests; Thompson et al. (2018), DR25 Robovetter; Batalha et al. (2010), false-positive checks; Valizadegan et al. (2022), ExoMiner. The connection to the class is through Lesson 2 (flux), Lesson 3 (timing), Lessons 5–6 (orbital motion), and the speed-of-light lab/Appendix B (precision, accuracy and uncertainty).

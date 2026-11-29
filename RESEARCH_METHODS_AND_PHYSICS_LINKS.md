@@ -1,18 +1,18 @@
-# November 5 proposal: research, method choices and course connections
+# Exoplanet research: method choices and physical concepts
 **ASTR/PHSC 12600 | Working research companion | November 13, 2026**
 
-## Submitted proposal is controlling
-The uploaded one-page proposal, `Drew Thomas - Testing AI's impact in Exoplanet Research`, signed November 5, 2026, asks whether AI can **replicate/improve established exoplanet techniques**, using original NASA Kepler observations,  Python, a conventional transit search, and a simple ML classifier. It promises an SNR screening comparison using accuracy, false-positive rate, candidate recovery, source code, figures, quantified evidence and reflection about AI versus human scientific judgment. The proposal itself **does not promise TESS, ExoMiner replication, or discovery of a new planet**. Do not rewrite the submitted proposal or retrospectively suggest those were initial commitments.
+## Research scope
+The research tests established transit measurements on public NASA Kepler observations and compares a small classifier with a signal-to-noise screening rule. TESS measurements are a separately documented extension.
 
 ## What was actually done, and where to reproduce it
 
-| Original commitment or optional extension | Original evidence | Source code | Main report |
-|---|---|---|---|
-| Kepler transit search from original stellar flux | [Kepler Q8 original FITS summary and artifact](REAL_KEPLER_LIGHTCURVE_RESULTS_2026_11_06.md), period 13.71334 d vs 13.72237 d | [real_kepler_lightcurve.py](real_kepler_lightcurve.py), [blind_transit_benchmark.py](blind_transit_benchmark.py) | Section 2 |
-| Quantitative comparison vs simple screening | [Held-out DR25 metrics](REAL_NASA_DR25_RESULTS_2026_11_06.md), 1,619 test signals | [ml_screening.py](ml_screening.py), [dr25_paired_statistical_validation.py](dr25_paired_statistical_validation.py) | Section 3 |
-| Evaluate robustness and missed candidates | [Paired host-level report](VERIFIED_DR25_PAIRED_SIGNIFICANCE_2026_11_08.md), long-period 44/71 forest retained vs 66/71 logistic | Same model code; frozen original predictions in workflow artifact | Section 3 |
-| Document original data sources | NASA MAST and Exoplanet Archive records, recorded source hashes | Python and frozen protocol files in root | Methods and References |
-| Optional small physical correction, not in proposal | [TESS 56-star source measurements and negative validations](VERIFIED_NOV13_FULL_RESULTS_WHAT_WORKED_WHAT_FAILED_NASA_TESS_PRF_BENCHMARK.md) | TESS experiment scripts in repository | Section 5 |
+| Study | Original evidence | Source code |
+| --- | --- | --- |
+| Kepler transit search from original stellar flux | [Kepler Q8 original FITS summary and artifact](REAL_KEPLER_LIGHTCURVE_RESULTS_2026_11_06.md), period 13.71334 d vs 13.72237 d | [real_kepler_lightcurve.py](real_kepler_lightcurve.py), [blind_transit_benchmark.py](blind_transit_benchmark.py) |
+| Quantitative comparison vs simple screening | [Held-out DR25 metrics](REAL_NASA_DR25_RESULTS_2026_11_06.md), 1,619 test signals | [ml_screening.py](ml_screening.py), [dr25_paired_statistical_validation.py](dr25_paired_statistical_validation.py) |
+| Evaluate robustness and missed candidates | [Paired host-level report](VERIFIED_DR25_PAIRED_SIGNIFICANCE_2026_11_08.md), long-period 44/71 forest retained vs 66/71 logistic | Same model code; frozen original predictions in workflow artifact |
+| Document original data sources | NASA MAST and Exoplanet Archive records, recorded source hashes | Python and frozen protocol files in root |
+| Supplementary physical correction | [TESS 56-star source measurements and negative validations](VERIFIED_NOV13_FULL_RESULTS_WHAT_WORKED_WHAT_FAILED_NASA_TESS_PRF_BENCHMARK.md) | TESS experiment scripts in repository |
 
 ## Paper-by-paper research notes
 
@@ -57,7 +57,7 @@ The uploaded one-page proposal, `Drew Thomas - Testing AI's impact in Exoplanet 
 
 **Problem:** Multiple different physical diagnostics need to be integrated to evaluate candidate signals. ExoMiner uses an explicitly richer network than our small forest, including specialized data views.
 
-**How it changed this project:** Explained why our four scalar features omit detailed transit morphology, odd/even and spatial source information. It made it inappropriate to claim we outperformed NASA's existing validation work or recreated ExoMiner. We preserve detailed ExoMiner research in [the archived technical document](ARCHIVE_LONGFORM_EXOMINER_TESS_TECHNICAL_DRAFT_BEFORE_PROPOSAL_ALIGNMENT.md), **not** as the assigned Kepler main experiment.
+**How it changed this project:** Explained why our four scalar features omit detailed transit morphology, odd/even and spatial source information. It made it inappropriate to claim we outperformed NASA's existing validation work or recreated ExoMiner. We preserve detailed ExoMiner research in [the verified technical study](EXOMINER_VERIFIED_OFFICIAL_INFERENCE_AND_TESS_MODEL_DEVELOPMENT_2026_11_08.md), **not** as the assigned Kepler main experiment.
 
 ### Additional official references
 - [NASA Exoplanet Archive Kepler-69 reference period and stellar system](https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-69).
@@ -77,7 +77,7 @@ The uploaded one-page proposal, `Drew Thomas - Testing AI's impact in Exoplanet 
 | **Lab 1: Speed of Light**, especially lab uncertainty discussion | Compare measured vs accepted value, uncertainty, precision and instrument limits | Our 0.06577% period error is a reference comparison and must not be called a discovery probability |
 | **Lab Manual Appendix B**, PDF page **3** | Accuracy vs precision; random versus systematic errors | A lower centroid scatter is not necessarily more accurate identification of the dimming source |
 
-This mapping names topics actually present in the uploaded slide decks, not invented course activities. Include the official *Final Project Checklist Form.docx* with a completed lecture table at final submission.
+This mapping identifies physical concepts and their actual uses in the programs.
 
 ## Tested small refinements, without inflated claims
 
@@ -91,5 +91,4 @@ This mapping names topics actually present in the uploaded slide decks, not inve
 
 The Python code, archived Kepler observations, NASA catalog dispositions, group-separated test outputs and original figure files are maintained in the repository. The programs can be evaluated by reproducing the Kepler-69 b period, checking the model's confusion-matrix counts and examining the TESS correction's physical limitations.
 
-## Relevant project submission requirements
-Course *FinalProject.pdf* says a research paper requires **at least 2,500 words**, includes a quantitative component, synthesizes **at least two lectures** (third for optional bonus), cites external work, and appends the official checklist. The **November 20 status update** is a different deliverable from the **December 11 final**, and this is preparatory work rather than an uploaded Canvas submission.
+

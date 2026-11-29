@@ -218,9 +218,9 @@ No individual paper cited here offers ground truth that would magically make the
 - Can a calibrated multi-peak search distinguish independent planets from harmonics without a full new BLS scan?
 - For near-equal eclipsing binaries, would the necessary discriminating information be pixel centroid changes or stellar parameters—not just the light curve?
 - How do the assumptions underlying inverted Kepler controls affect rare asymmetric noise defects? Can we bound their effect?
-- What is the minimum scientifically fair sample and runtime for a matched-FAP experiment before the course final deadline?
+- What is the minimum scientifically fair sample and runtime for a matched-FAP experiment?
 
-## Suggested Part I narrative sequence
+## Scientific synthesis
 
 1. **Physics and measurement:** Kepler's third law explains periodicity; depth is approximately (Rp/Rstar)^2 for an ideal small planet; stellar and detector variations contaminate the measurement.
 2. **Original method:** BLS exploits the sharp dip (Kovács 2002), but returns a *periodic fit*, not a confirmed planet.
@@ -229,9 +229,9 @@ No individual paper cited here offers ground truth that would magically make the
 5. **Modern improvement:** Robnik (2026) treats localized defects, individual event evidence and prior-aware candidate ranking together and tests matched-FAP injected recovery.
 6. **Our contribution:** We attempt a transparent, smaller-scale reproduction and one careful ablation; early results—including clear failures—inform but do not replace the independent test.
 
-## Reading checklist and bibliography integrity
+## Source-verification notes
 
-These are **annotated source-grounded research notes**, not polished final prose; all four papers have been inspected with full-text extraction and selected figure renders. The exact quoted source results and captions should be checked again when writing the final report; numerical comparisons must retain each study's data definition, sample restriction, evaluation condition and uncertainty. Author contribution: source synthesis, candidate experiment design and draft wording were assisted by GPT-6; student should independently assess methods, analyses, primary-source claims and final scientific conclusions.
+These are annotated source-grounded research notes. All four source papers were inspected through full-text extraction and selected figure renders. Numerical comparisons retain each study’s data definition, sample restriction, evaluation condition, and uncertainty. Source synthesis, candidate experiment design, and research-note wording were assisted by GPT-6; the researcher should independently assess methods, analyses, primary-source claims, and scientific conclusions.
 
 ### Four primary works
 1. Kovács G., Zucker S., Mazeh T. (2002). *A box-fitting algorithm in the search for periodic transits.* A&A 391, 369–377. doi:10.1051/0004-6361:20020802.

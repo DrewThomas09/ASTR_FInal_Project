@@ -1,6 +1,6 @@
 # Study design and milestones
 
-> **Historical planning document, retained for research transparency (November 7, 2026):** The two-part random-forest proposal below describes the original baseline and is **not** the current final project design. The original NASA DR25 experiment, real Kepler light curves and multiple independent validation tests have now been completed. See the [three-part final project plan](FINAL_PROJECT_THREE_PART_MASTER_PLAN.md), [four-paper review](PART_I_FOUR_PAPER_CRITICAL_REVIEW.md), [additional book/thesis methods](ADJACENT_EXOPLANET_METHODS_AND_SCIENTIFIC_WRITING.md), and [frozen preprocessing experiment](PREPROCESSING_ABLATION_METHODS.md). The final project now has: **(1) literature and hypothesis, (2) implementation and controlled comparisons, (3) scientific reflection and comparison to Robnik et al. (2026)**. Earlier results include a **negative** independent binary-vetting experiment; do not suppress it.
+> **Historical research plan (November 7, 2026):** The two-part design below records the original baseline. Later experiments include original NASA DR25 screening, real Kepler light curves, and independent validation tests. See the [four-paper review](PART_I_FOUR_PAPER_CRITICAL_REVIEW.md), [additional book/thesis methods](ADJACENT_EXOPLANET_METHODS.md), and [frozen preprocessing experiment](PREPROCESSING_ABLATION_METHODS.md). Earlier negative independent binary-vetting results remain part of the research record.
 
 ## One research question, two parts
 
@@ -12,19 +12,13 @@ Can AI-assisted programming replicate a standard transit search, and does a ligh
 
 The candidate-vetting labels reflect the historical automated NASA Robovetter, not independently confirmed planets. Candidate classification is a different stage from searching raw photometry for dips. Treat the work as an educational baseline comparison, not a new astrophysical discovery.
 
-## Minimum deliverables
+## Research outputs
 
 1. Runnable code and explicit AI-contribution log.
 2. From simulation: period recovery, noise-only control and depth sensitivity figure.
 3. From the NASA catalog: comparison CSV, screening fraction figure and confusion matrix, only if the real download succeeds.
-4. An accompanying report explaining transit depth (~ planet radius squared / star radius squared), Kepler's third law, sources of false positives, and methodological limitations.
-5. Class checklist linking at least two lectures: time/period measurement and Newtonian gravitation/Kepler laws. Optionally light and measurement uncertainty.
+4. Physical interpretation of transit depth, Kepler’s third law, false-positive mechanisms, and methodological limitations.
 
-## Schedule
-
-- **November 6:** proposal. Code skeleton and simulation are ready; ML screening code is generated, but real NASA analysis is still pending.
-- **Before November 20:** load real DR25 CSV, run split and training, inspect results and produce project status report. If download fails, retain simulation and record blocker explicitly.
-- **December 11:** final project, figures, code documentation, research interpretation, citations, and checklist.
 
 ## Quick fallback / time control
 

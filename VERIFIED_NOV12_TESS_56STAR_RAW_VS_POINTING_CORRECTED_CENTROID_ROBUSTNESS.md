@@ -42,6 +42,6 @@ The strongest conclusion is a methodological distinction important for the final
 - **Complete original event-aligned source results and figure:** [GitHub Actions artifact 13975484787](https://github.com/DrewThomas09/ASTR_FInal_Project/actions/runs/43291965755/artifacts/13978490345)
 - **Executable primary source reproducibility script:** [`tess_56star_paired_pointing_motion_robustness_nov12.py`](tess_56star_paired_pointing_motion_robustness_nov12.py)
 - **Pinned official GitHub workflow:** [`.github/workflows/tess-56star-raw-vs-poscorr-original-events.yml`](.github/workflows/tess-56star-raw-vs-poscorr-original-events.yml)
-- The 16-page editable **Times New Roman student research paper** (including the completed course checklist), single-page status update, seven earlier figures and new **Figure 8** were generated as ChatGPT downloadable artifacts, **not automatically submitted to Canvas**.
 
-**AI assistance disclosure:** GPT-6 helped implement the original source comparison, compute uncertainty, generate the figure, check the source hashes, draft the scientific write-up and revise the Times New Roman submission documents. The student is responsible for interpretation, review, and course submission.
+
+**AI assistance disclosure:** GPT-6 helped implement the original source comparison, compute uncertainty, generate the figure, check the source hashes, prepare the scientific methods note. The student is responsible for interpretation, review, and course submission.

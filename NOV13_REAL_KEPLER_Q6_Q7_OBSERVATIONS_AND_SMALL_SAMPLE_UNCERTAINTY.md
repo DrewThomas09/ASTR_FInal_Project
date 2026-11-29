@@ -40,4 +40,4 @@ The forest was **not trained on features extracted by our BLS program**, so the 
 
 [Kovács, Zucker & Mazeh (2002)](https://doi.org/10.1051/0004-6361:20020802) explains periodic box searches; [Batalha et al. (2010)](https://doi.org/10.1088/2041-8205/713/2/L103) explains binary and blend vetting; [Thompson et al. (2018)](https://doi.org/10.3847/1538-4365/aab4f9) explains DR25 catalog completeness, reliability, and historical labels. Course Lesson 2 concerns observed flux, Lesson 3 repeat timing, Lessons 5-6 Kepler's law and orbital periods, and the first lab and Appendix B address measurement uncertainty and precision versus accuracy.
 
-**Paper inclusion:** The expanded Word/PDF manuscript incorporates this new four-panel archived-data graphic as **Figure 6**, plus links to the original runs as **Reference [17]**. The figure is newly prepared from authentic saved measurements; the underlying Quarter 6 and Quarter 7 analyses were completed previously.
+**Figure provenance:** The figure is newly prepared from authentic saved measurements; the underlying Quarter 6 and Quarter 7 analyses were completed previously.

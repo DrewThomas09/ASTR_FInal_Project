@@ -44,7 +44,7 @@ No odd/even rank comparison passed a 5% **Holm familywise correction** over all 
 ## Interpretation and next scientific experiment
 Kepler-35 supplies an informative case where a **simple physical measurement reveals what a good timing prediction alone does not**. Kepler-47 and Kepler-19 show why that evidence cannot become a standalone planet-vs-binary classifier without a truly new held-out sample and multiple diagnostics. A stronger follow-up would freeze an odd/even screening rule on training stars, compare with secondary-eclipse and centroid diagnostics, and test previously unseen verified planet/binary sources at controlled false-positive and missed-candidate rates. **No such new model fit is claimed here.**
 
-The research paper Version 11 includes the original-data two-panel figure, results, corrected figure references, and the professor's checklist. The companion ZIP contains the exact original successful NASA-derived archive, deterministic plotting Python, full 11-star CSV, numerical JSON, PNG and PDF figure, and clean-room reproduction instructions.
+The companion ZIP contains the exact original successful NASA-derived archive, deterministic plotting Python, full 11-star CSV, numerical JSON, PNG and PDF figure, and clean-room reproduction instructions.
 
 **Course synthesis:** Lesson 2 (received flux and blended light), Lesson 3 (event timing), Lessons 5-6 (binary and planetary orbital periods; Kepler's third law), Lab 1/Appendix B (accuracy versus precision).
 

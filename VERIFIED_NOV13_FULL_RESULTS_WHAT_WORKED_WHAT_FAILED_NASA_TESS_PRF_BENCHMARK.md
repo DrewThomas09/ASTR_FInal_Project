@@ -31,7 +31,7 @@ The five separate confirmed-planet hosts were retained without inventing neighbo
 
 **TOI-2250.01:** Ground aperture T11 genuinely fades ~25.98%, and independent TIC comparison places it ~2.20″ from neighbor TIC1884344804, ~31.5″ from the host. The original two-source model predicts **92.5 ppm** blended TESS dimming against **98.7 ppm** observed, but the model assumes full star-light capture in the same passband and was checked post-hoc. The original first-sector TESS moment-centroid adjusted signed direction appears closer to the ideal off-target vector, but its NASA first-sector official PRF fit is **formally invalid**. Later mission sectors disagree on primary versus neighbor. No stable mission-grade confirmation of the off-target TESS flux source is demonstrated.
 
-### Scientific interpretation for the final paper
+### Scientific interpretation
 
 The most defensible discovery **about the method**, not a new astrophysical object, is a **failure mode of apparent measurement improvements**: removing a common pointing motion can systematically shrink an in-transit centroid-vector magnitude even when the remaining directional information is inconsistent across independently selected neighbors, instrument sectors, and NASA's official mission-grade source-image fits. A close match between a simple flux-dilution calculation and a measured TESS dip can still be **insufficient to localize the dip uniquely**.
 
@@ -45,6 +45,6 @@ This is not proof that AI is useless. AI-assisted work enabled reproducible NASA
 - [All seven source-matched NASA TCE ephemerides and strict original mission first-sector PRF quality and sky check, **391 tests passed**](https://github.com/DrewThomas09/ASTR_FInal_Project/actions/runs/43457364968/artifacts/14053884236).
 - [**NEW** all originally reported PRF sectors, five confirmed-planet first-sector control fits, first-sector nonreplacement, sky-position charts and strict mission original quality flags; **392 tests passed**](https://github.com/DrewThomas09/ASTR_FInal_Project/actions/runs/43457578757/artifacts/14054487366).
 - [Source code of the full per-sector mission comparison](tess_two_offtarget_NASA_SPOC_DV_PRF_sector_discordance_nov13.py), [original synthetic test guards](tests/test_tess_two_offtarget_NASA_SPOC_DV_PRF_sector_discordance_nov13.py) and [reproducible official mission workflow](.github/workflows/tess-original-SPOC-DV-two-ground-NEB-allsector-discordance.yml).
-- [Brief November20 status](NOV_20_STATUS_UPDATE_CONCISE_1_TO_2_PAGE_ORIGINAL_DATA_RESULTS_DRAFT.md).
+
 
 **Academic integrity and AI assistance:** GPT-6 used connected GitHub tools to author the original NASA multi-sector DV XML parser, source-only source-matching and quality checks, test fixtures, original host-level reporting, figures, this explanation and related writing. The student must independently review telescope files, methods and inference and disclose the AI contributions. No scientifically unsupported exoplanet discovery, NASA network weights update, or new ground truth is claimed.

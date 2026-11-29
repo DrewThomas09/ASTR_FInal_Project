@@ -52,6 +52,6 @@ These units do not represent measured telescope time, money or probabilities of 
 - Separately evaluated period-policy predictions: [frozen comparison artifact](https://github.com/DrewThomas09/ASTR_FInal_Project/actions/runs/42514013228/artifacts/13630652118), SHA-256 `2c91a6a3cd403b42954537c69439903d9117ba7feed09539ae7e5868863a68c0`.
 - Underlying code: [the original random forest](ml_screening.py) and [period threshold experiment](dr25_period_aware_recall_experiment.py).
 - Source methodology: [paired inference and subgroup report](VERIFIED_DR25_PAIRED_SIGNIFICANCE_2026_11_08.md) and [negative period-aware validation report](VERIFIED_DR25_PERIOD_AWARE_THRESHOLD_NEGATIVE_2026_11_08.md).
-- Main interpretation in the course [final report](FINAL_REPORT_OPENING_HISTORY_FLUX_EXOMINER_AND_AI_REPLICATION_DRAFT.md), with additional full-sized research graphics in the formatted paper.
+
 
 **Connection to MEST:** Lesson 2 concerns measured stellar flux; Lesson 3 explains repeat timing; Lessons 5-6 relate orbital period to gravity and orbit scale; the laboratory discussion of uncertainty explains why an apparently better metric must be judged against its physical purpose.

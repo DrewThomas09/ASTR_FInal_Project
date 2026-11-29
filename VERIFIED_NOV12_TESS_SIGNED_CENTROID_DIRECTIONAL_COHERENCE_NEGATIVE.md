@@ -63,4 +63,4 @@ The simple pointing subtraction can produce **smaller pre/post centroid movement
 - [Nine synthetic source-validator regression tests](tests/test_tess_56star_signed_event_coherence.py)
 - [Pinned original-source reproducibility workflow](.github/workflows/tess-56star-raw-vs-poscorr-original-events.yml)
 
-**AI assistance:** GPT-6 implemented the signed-source event pairing, source norm and hash validation, unit tests, workflow, whole-star statistics, figure and this methods/interpretation text. The student is responsible for scientifically checking the original FITS, figures, interpretation and final graded writing.
+**AI assistance:** GPT-6 implemented the signed-source event pairing, source norm and hash validation, unit tests, workflow, whole-star statistics, figure and this methods/interpretation text. The student is responsible for scientifically checking the original FITS, figures, and interpretation.

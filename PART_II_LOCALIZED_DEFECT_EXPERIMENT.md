@@ -47,12 +47,12 @@ The algorithm is in [localized_discontinuity.py](localized_discontinuity.py). Th
 
 Run the [GitHub Actions experiment](.github/workflows/localized-step-study.yml) to retrieve original public FITS files, check all tests, apply the frozen protocol, and preserve complete CSV/JSON outputs and plots. Alternatively, run the script on an internet-connected Python environment using the repository requirements. Report *observed* results only after the workflow completes and logs are inspected.
 
-## Importance for the final paper
+## Scientific interpretation
 
-**Part I (research):** Compare BLS, NASA PDC, Aigrain's ARC2, and Robnik's defect-aware pipeline, including what each actually measures and the physical information needed to disambiguate a planet from a defect.
+Compare BLS, NASA PDC, Aigrain’s ARC2, and Robnik’s defect-aware pipeline, including what each actually measures and the physical information needed to distinguish a planet from a defect.
 
-**Part II (implementation):** Present the earlier failed gap-mask experiment, the present three-arm controlled comparison, and every omitted source or eliminated transit cadence. Avoid selecting a convenient success after the outcome is visible.
+Retain the earlier failed gap-mask experiment, the present three-arm controlled comparison, and every omitted source or eliminated transit cadence. Avoid selecting a convenient success after the outcome is visible.
 
-**Part III (reflection):** Evaluate whether a small rule translates from constructed physical defect examples to observed telescope data, and why AI-generated code and statistically weak controls are insufficient to establish a new planet-discovery advance.
+Evaluate whether a small rule translates from constructed physical-defect examples to observed telescope data. AI-generated code and statistically weak controls do not establish a new planet-discovery advance.
 
 This research protocol and implementation were drafted with AI assistance; the student must independently verify methods, outputs, references and course academic-integrity requirements.
