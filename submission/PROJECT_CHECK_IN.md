@@ -4,23 +4,23 @@ Drew Thomas | ASTR/PHSC 12600 | Professor Buzasi
 
 November 20 check-in | Progress through November 17, 2026
 
-## Work completed
+## Change in direction
 
-My original proposal asked whether AI could help reproduce established methods for finding possible exoplanets. I have now built a Python program using Astropy's Box Least Squares method to search NASA Kepler observations for repeating dips in starlight. The program reads the data, removes unusable measurements, reduces slow brightness changes, and searches for possible orbital periods.
+My first goal was to find possible exoplanets directly from Kepler brightness measurements. The code recovered a known planet's period, but reliably separating planets from eclipsing stars and instrumental problems proved too difficult within this project. I therefore made the random-forest comparison the main focus instead. This was already part of my proposal, but using NASA's existing measurements made the question more manageable.
 
-After testing the program on artificial signals, I applied it to real observations. For Kepler-69 b, it recovered a period of 13.713343 days, compared with the published 13.722368 days, a difference of about 0.066%. Broader testing recovered the intended period in three of six known planet systems. The simple warning for eclipsing binaries missed all six usable binary controls, showing that finding a repeating dip does not establish that a planet caused it.
+## Random-forest design and ChatGPT's role
 
-I also completed the separate machine-learning comparison proposed at the start. Using NASA's catalog measurements, a random forest matched historical candidate and false-positive labels in 81.6% of 1,619 test signals, compared with 52.3% for a simple signal-strength rule. Stars used for training were kept separate from those used for testing. The forest rejected more false-positive labels but also missed more candidate labels. These results measure agreement with historical screening decisions, rather than independently confirmed planet identities.
+The experiment uses NASA's Kepler catalog, containing 8,054 signals labeled as planet candidates or false positives. The model uses four measurements NASA had already calculated: orbital period, transit duration, dip depth, and signal-to-noise ratio. A random forest combines 120 decision trees. Each tree learns rules about these measurements, and their predictions are averaged into a score for how closely a signal resembles the candidate-labeled examples.
 
-## Significant changes from the proposal
+The data were divided into training, validation, and test groups. Signals from the same star stayed together so that learning about a star during training could not make the test easier. I compared the forest with a simple rule that keeps signals above a signal-to-noise threshold. Both methods' cutoffs were chosen on validation data to aim for 90% candidate retention, then applied to separate test stars.
 
-The original transit search and classifier remain the main components, but I added tests after examining their failures. I tested whether periods measured in one observing segment could predict dips in later observations. I also tested a correction for telescope motion in TESS measurements of the center of a star's light. A local movement measure decreased for 44 of 56 stars, but follow-up checks did not establish better identification of the star causing a dip. These additions let me examine whether apparently better measurements actually improved the scientific interpretation.
+ChatGPT wrote the Python code to download and clean the catalog, separate the stars, train the model using scikit-learn, calculate the results, and produce graphs. It also wrote automated tests, helped debug errors, and helped explain the methods and draft the report. The trained random forest produced the predictions from NASA's measurements.
+
+On 1,619 test signals, the forest matched NASA's historical labels 81.6% of the time, compared with 52.3% for the simple rule. It accepted 506 fewer false-positive-labeled signals but rejected 32 additional candidate-labeled signals. This showed a trade-off between reducing false positives and retaining possible planets. The labels are historical screening decisions, so these results do not establish new planet discoveries.
 
 ## Remaining work
 
-The main programs, results, and paper draft are in place. I still need to verify the reported numbers and citations, check figures and captions, complete the required project checklist, and finish the formatting. I will also provide GitHub instructions for reviewing the code and recorded results. The write-up connects Lesson 2's flux measurements, Lesson 3's repeated-event timing, Lesson 6's orbital motion, and the laboratory material on uncertainty. With the main experiments completed, I am confident I can finish checking and preparing these materials by December 11.
-
-Generative AI assisted with coding, debugging, analysis, and writing.
+The main code, results, and report draft are in place. I still need to check the numerical claims and citations, explain the trade-offs clearly, finish the figures and formatting, and complete the required checklist. I will connect the model's measurements to the course material and provide GitHub instructions for reviewing the code. With the main experiment completed, I am confident I can finish these materials by December 11.
 
 [Code and recorded results](https://github.com/DrewThomas09/ASTR_FInal_Project)
 
